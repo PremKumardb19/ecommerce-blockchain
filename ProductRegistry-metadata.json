@@ -1,0 +1,391 @@
+{
+  "compiler": {
+    "version": "0.8.20+commit.a1b79de6"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          }
+        ],
+        "name": "OwnershipTransferred",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "string",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "priceWei",
+            "type": "uint256"
+          }
+        ],
+        "name": "ProductRegistered",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "string",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "priceWei",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "bool",
+            "name": "forSale",
+            "type": "bool"
+          }
+        ],
+        "name": "ProductUpdated",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "getAllForSaleProductIds",
+        "outputs": [
+          {
+            "internalType": "uint256[]",
+            "name": "",
+            "type": "uint256[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getProduct",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "uint256",
+                "name": "id",
+                "type": "uint256"
+              },
+              {
+                "internalType": "address",
+                "name": "owner",
+                "type": "address"
+              },
+              {
+                "internalType": "string",
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "internalType": "string",
+                "name": "description",
+                "type": "string"
+              },
+              {
+                "internalType": "string",
+                "name": "imageHash",
+                "type": "string"
+              },
+              {
+                "internalType": "string",
+                "name": "provenanceHash",
+                "type": "string"
+              },
+              {
+                "internalType": "uint256",
+                "name": "priceWei",
+                "type": "uint256"
+              },
+              {
+                "internalType": "bool",
+                "name": "forSale",
+                "type": "bool"
+              },
+              {
+                "internalType": "uint256",
+                "name": "timestamp",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct ProductRegistry.Product",
+            "name": "",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "vendor",
+            "type": "address"
+          }
+        ],
+        "name": "getProductsByVendor",
+        "outputs": [
+          {
+            "internalType": "uint256[]",
+            "name": "",
+            "type": "uint256[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "productCount",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "string",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "imageHash",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "provenanceHash",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "priceWei",
+            "type": "uint256"
+          }
+        ],
+        "name": "registerProduct",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "transferProductOwnership",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "string",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "imageHash",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "provenanceHash",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "priceWei",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "forSale",
+            "type": "bool"
+          }
+        ],
+        "name": "updateProduct",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "author": "PremKumar B",
+      "details": "Add access controls or interfaces for integration with other modules as needed",
+      "kind": "dev",
+      "methods": {
+        "registerProduct(string,string,string,string,uint256)": {
+          "params": {
+            "description": "Product short description",
+            "imageHash": "IPFS hash for image/media",
+            "name": "Product title",
+            "priceWei": "Price in wei",
+            "provenanceHash": "IPFS hash for authenticity/supply proof"
+          },
+          "returns": {
+            "productId": "Autoincremented ID"
+          }
+        },
+        "updateProduct(uint256,string,string,string,string,uint256,bool)": {
+          "params": {
+            "description": "New desc (empty for none)",
+            "forSale": "New sale status",
+            "imageHash": "New image hash (empty for none)",
+            "name": "New name (empty for no change)",
+            "priceWei": "New price (0 for no change)",
+            "productId": "Product id",
+            "provenanceHash": "New provenance (empty for none)"
+          }
+        }
+      },
+      "title": "Product Registry for Blockchain E-Commerce",
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "getAllForSaleProductIds()": {
+          "notice": "For UI: Get all available (for sale) products (inefficient for on-chain, best use event logs off-chain for discovery)"
+        },
+        "getProduct(uint256)": {
+          "notice": "Fetch product details"
+        },
+        "getProductsByVendor(address)": {
+          "notice": "Vendor can view all products they listed"
+        },
+        "registerProduct(string,string,string,string,uint256)": {
+          "notice": "Register a new product"
+        },
+        "transferProductOwnership(uint256,address)": {
+          "notice": "Transfer ownership (e.g., after purchase; callable by seller or marketplace)"
+        },
+        "updateProduct(uint256,string,string,string,string,uint256,bool)": {
+          "notice": "Update metadata (only owner)"
+        }
+      },
+      "notice": "Store, update, and fetch product data for e-commerce dApps, linking to IPFS for media and provenance info",
+      "version": 1
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "contracts/ProductRegistry.sol": "ProductRegistry"
+    },
+    "evmVersion": "paris",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": false,
+      "runs": 200
+    },
+    "remappings": []
+  },
+  "sources": {
+    "contracts/ProductRegistry.sol": {
+      "keccak256": "0xb6858b03e991a01c27dbccaafcc5a582beb2bbf64c0dc88fbfe6fb45c711518a",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://0f237502219519c7678f91b752eff41447742db646200f545ff989b23b767447",
+        "dweb:/ipfs/QmNuq3N7nSG9Z1xpu3SZismBZBoZg5AQpGweyGu7pe1nfA"
+      ]
+    }
+  },
+  "version": 1
+}

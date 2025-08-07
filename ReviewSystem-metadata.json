@@ -1,0 +1,189 @@
+{
+  "compiler": {
+    "version": "0.8.20+commit.a1b79de6"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_orderContract",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "reviewer",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint8",
+            "name": "rating",
+            "type": "uint8"
+          }
+        ],
+        "name": "ReviewAdded",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint8",
+            "name": "rating",
+            "type": "uint8"
+          },
+          {
+            "internalType": "string",
+            "name": "reviewText",
+            "type": "string"
+          }
+        ],
+        "name": "addReview",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "productId",
+            "type": "uint256"
+          }
+        ],
+        "name": "getReviews",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "address",
+                "name": "reviewer",
+                "type": "address"
+              },
+              {
+                "internalType": "uint8",
+                "name": "rating",
+                "type": "uint8"
+              },
+              {
+                "internalType": "string",
+                "name": "reviewText",
+                "type": "string"
+              },
+              {
+                "internalType": "uint256",
+                "name": "timestamp",
+                "type": "uint256"
+              }
+            ],
+            "internalType": "struct ReviewSystem.Review[]",
+            "name": "reviews",
+            "type": "tuple[]"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "orderContract",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "author": "PremKumar B",
+      "details": "Should be integrated with OrderEscrow / Purchase contract to verify buyer status",
+      "kind": "dev",
+      "methods": {
+        "addReview(uint256,uint8,string)": {
+          "params": {
+            "productId": "The ID of the product to be reviewed",
+            "rating": "Rating from 1 to 5",
+            "reviewText": "Optional textual review"
+          }
+        },
+        "getReviews(uint256)": {
+          "params": {
+            "productId": "The product to fetch reviews for"
+          },
+          "returns": {
+            "reviews": "Array of Review structs"
+          }
+        }
+      },
+      "title": "Immutable Verified Review System for E-Commerce",
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "addReview(uint256,uint8,string)": {
+          "notice": "Add review for a product (only verified buyers, only once)"
+        },
+        "constructor": {
+          "notice": "Set the external order contract address (callable once by deployer)"
+        },
+        "getReviews(uint256)": {
+          "notice": "Get all reviews for a product"
+        }
+      },
+      "notice": "Allows verified buyers to submit immutable product reviews with ratings",
+      "version": 1
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "contracts/ReviewSystem.sol": "ReviewSystem"
+    },
+    "evmVersion": "paris",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": false,
+      "runs": 200
+    },
+    "remappings": []
+  },
+  "sources": {
+    "contracts/ReviewSystem.sol": {
+      "keccak256": "0x5342ed8bdaf0b7cf9a198fb1de563dce8af775711210146e512d543a7c560e8a",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://92c0466b9cf0f18ce16a4f8168ab86d3f05c12dc36ed616137e32ea877f2deda",
+        "dweb:/ipfs/QmeUi4FZkwsCTy57NJ7U9g3q9WP35kGJjV66r8Qfzwvsvs"
+      ]
+    }
+  },
+  "version": 1
+}
