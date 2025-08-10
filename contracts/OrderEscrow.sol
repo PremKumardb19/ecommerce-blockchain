@@ -1,11 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-
-/// @title Order and Escrow Contract for Blockchain E-Commerce
-/// @notice Handles trustless order placement, payment escrow, delivery confirmation, dispute, and fund release
-
-
 interface IProductRegistry {
     struct Product {
         uint256 id;
@@ -31,10 +26,8 @@ interface IProductRegistry {
     ) external;
 }
 
-
 contract OrderEscrow {
     enum OrderStatus { Created, Delivered, Disputed, Refunded, Completed }
-
 
     struct Order {
         uint256 id;
@@ -46,13 +39,10 @@ contract OrderEscrow {
         uint256 timestamp;
     }
 
-
     uint256 public orderCount;
     mapping(uint256 => Order) public orders; // orderId => Order
 
-
     IProductRegistry public productRegistry; // Linked product registry contract
-
 
     // --- Events ---
     event OrderPlaced(uint256 indexed orderId, uint256 indexed productId, address indexed buyer, address seller, uint256 value);
@@ -62,36 +52,29 @@ contract OrderEscrow {
     event Released(uint256 indexed orderId, address indexed seller, uint256 value);
     event OrderCompleted(uint256 indexed orderId);
 
-
     // --- Constructor ---
     constructor(address productRegistryAddress) {
         require(productRegistryAddress != address(0), "Invalid product registry");
         productRegistry = IProductRegistry(productRegistryAddress);
     }
 
-
     // --- Core Functions ---
-
 
     /// @notice Place an order and lock payment in escrow
     function placeOrder(uint256 productId) external payable returns (uint256 orderId) {
         IProductRegistry.Product memory prod = productRegistry.getProduct(productId);
 
-
         require(prod.forSale, "Not for sale");
         require(msg.value == prod.priceWei, "Incorrect payment value");
         require(prod.owner != msg.sender, "Cannot buy your own product");
 
-
         orderCount += 1;
         orderId = orderCount;
-
 
         // Mark product as not for sale (prevents double-purchase)
         productRegistry.updateProduct(
             productId, "", "", "", "", 0, false
         );
-
 
         orders[orderId] = Order({
             id: orderId,
@@ -103,10 +86,8 @@ contract OrderEscrow {
             timestamp: block.timestamp
         });
 
-
         emit OrderPlaced(orderId, productId, msg.sender, prod.owner, msg.value);
     }
-
 
     /// @notice Buyer confirms delivery; funds are released to seller, product ownership transferred
     function confirmDelivery(uint256 orderId) external {
@@ -114,23 +95,18 @@ contract OrderEscrow {
         require(od.status == OrderStatus.Created, "Cannot confirm");
         require(msg.sender == od.buyer, "Not buyer");
 
-
         od.status = OrderStatus.Delivered;
         od.timestamp = block.timestamp;
-
 
         // Transfer product ownership to buyer
         productRegistry.transferProductOwnership(od.productId, od.buyer);
 
-
         // Release funds to seller
         payoutToSeller(orderId);
-
 
         emit DeliveryConfirmed(orderId, od.buyer);
         emit OrderCompleted(orderId);
     }
-
 
     /// @notice Buyer or seller can open a dispute (pauses fund release)
     function openDispute(uint256 orderId) external {
@@ -142,7 +118,6 @@ contract OrderEscrow {
         emit DisputeOpened(orderId, msg.sender);
     }
 
-
     /// @notice Admin resolves dispute: refund to buyer or release to seller
     /// @dev In a real-world system, use access control; here, anyone can call for demo/testing
     function resolveDispute(
@@ -152,7 +127,6 @@ contract OrderEscrow {
         Order storage od = orders[orderId];
         require(od.status == OrderStatus.Disputed, "Order not disputed");
         require(od.value > 0, "No funds");
-
 
         od.timestamp = block.timestamp;
         if (refundBuyer) {
@@ -165,18 +139,16 @@ contract OrderEscrow {
             payoutToSeller(orderId);
             emit Released(orderId, od.seller, od.value);
             // Optionally, transfer ownership if successful for seller
-            productRegistry.transferProductOwnership(od.productId, od.buyer); // If buyer won, skip this if refund
+            productRegistry.transferProductOwnership(od.productId, od.buyer);
             emit OrderCompleted(orderId);
         }
     }
-
 
     /// @notice Internal utility: Pay seller and mark order as completed
     function payoutToSeller(uint256 orderId) internal {
         Order storage od = orders[orderId];
         require(od.status == OrderStatus.Delivered || od.status == OrderStatus.Completed, "Not eligible for payout");
         require(od.value > 0, "No value to transfer");
-
 
         uint256 amount = od.value;
         od.value = 0; // Prevent reentrancy
@@ -185,14 +157,11 @@ contract OrderEscrow {
         od.status = OrderStatus.Completed;
     }
 
-
     // --- View Helpers ---
-
 
     function getOrder(uint256 orderId) external view returns (Order memory) {
         return orders[orderId];
     }
-
 
     // For UI: get all orderIds for a buyer (inefficient on-chain; index off-chain in prod)
     function getOrdersByBuyer(address buyer) external view returns (uint256[] memory ids) {
@@ -210,7 +179,6 @@ contract OrderEscrow {
         }
         return ids;
     }
-
 
     /// @notice Check if buyer has completed purchase for productId
     /// @param buyer The buyer address

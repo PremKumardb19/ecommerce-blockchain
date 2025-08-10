@@ -24,4 +24,16 @@ contract RewardToken is ERC20, Ownable {
     function burn(uint256 amount) external {
         _burn(msg.sender, amount);
     }
+    /// @notice Burn tokens from an account with allowance
+    /// @param from Account to burn from
+    /// @param amount Amount to burn
+    function burnFrom(address from, uint256 amount) external onlyOwner {
+        uint256 currentAllowance = allowance(from, msg.sender);
+        require(
+            currentAllowance >= amount,
+            "ERC20: burn amount exceeds allowance"
+        );
+        _approve(from, msg.sender, currentAllowance - amount);
+        _burn(from, amount);
+    }
 }

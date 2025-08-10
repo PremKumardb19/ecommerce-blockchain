@@ -15,11 +15,11 @@ async function main() {
   await orderEscrow.deployed();
   console.log("OrderEscrow deployed to:", orderEscrow.address);
 
-  // Set OrderEscrow as admin in ProductRegistry for permissioned updates
+  // Set OrderEscrow as admin in ProductRegistry
   console.log("Setting OrderEscrow as admin of ProductRegistry...");
   const txSetAdmin = await productRegistry.setAdmin(orderEscrow.address);
   await txSetAdmin.wait();
-  console.log("OrderEscrow set as admin successfully");
+  console.log("OrderEscrow set as admin successfully.");
 
   // Deploy ReviewSystem with OrderEscrow address
   console.log("Deploying ReviewSystem...");
@@ -35,7 +35,6 @@ async function main() {
   await rewardToken.deployed();
   console.log("RewardToken deployed to:", rewardToken.address);
 
-  // Optional: Return deployed addresses object for reference
   return {
     productRegistry: productRegistry.address,
     orderEscrow: orderEscrow.address,
@@ -44,10 +43,9 @@ async function main() {
   };
 }
 
-// Recommended pattern to catch errors for async scripts
 main()
   .then((addresses) => {
-    console.log("Deployment complete with addresses:", addresses);
+    console.log("Deployment completed successfully. Contract addresses:\n", addresses);
     process.exit(0);
   })
   .catch((error) => {

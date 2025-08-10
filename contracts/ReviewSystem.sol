@@ -4,51 +4,49 @@ pragma solidity ^0.8.20;
 /// @title Immutable Verified Review System for E-Commerce
 /// @author PremKumar B
 /// @notice Allows verified buyers to submit immutable product reviews with ratings
-/// @dev Should be integrated with OrderEscrow / Purchase contract to verify buyer status
+/// @dev Integrated with OrderEscrow contract to verify buyer status
 
 contract ReviewSystem {
-    /// @notice A review struct containing details of each review
     struct Review {
-        address reviewer;       // Address of the buyer who submitted the review
-        uint8 rating;           // Rating given by reviewer (1-5)
-        string reviewText;      // Optional review text/comment
-        uint256 timestamp;      // When the review was submitted (block timestamp)
+        address reviewer;       // Address of buyer who reviewed
+        uint8 rating;           // Rating (1-5)
+        string reviewText;      // Optional text review
+        uint256 timestamp;      // Submission time (block timestamp)
     }
 
     // productId => list of reviews
     mapping(uint256 => Review[]) private productReviews;
 
-    // productId => reviewer address => hasReviewed flag
+    // productId => reviewer address => hasReviewed
     mapping(uint256 => mapping(address => bool)) private hasReviewed;
 
-    // Reference to external order contract for verification (address set once)
+    // External OrderEscrow contract to verify purchases
     address public orderContract;
 
     // --- Events ---
     event ReviewAdded(uint256 indexed productId, address indexed reviewer, uint8 rating);
 
-    /// @notice Modifier to allow only once per product per reviewer
+    // Allow only one review per product per reviewer
     modifier onlyOnce(uint256 productId) {
         require(!hasReviewed[productId][msg.sender], "Already reviewed this product");
         _;
     }
 
-    /// @notice Modifier to restrict functions to only orders linked buyers
+    // Restrict callers to verified buyers only (must have completed purchase)
     modifier onlyVerifiedBuyer(uint256 productId) {
         require(_isBuyerForProduct(msg.sender, productId), "Not a verified buyer");
         _;
     }
 
-    /// @notice Set the external order contract address (callable once by deployer)
     constructor(address _orderContract) {
-        require(_orderContract != address(0), "Invalid order contract");
+        require(_orderContract != address(0), "Invalid order contract address");
         orderContract = _orderContract;
     }
 
-    /// @notice Add review for a product (only verified buyers, only once)
-    /// @param productId The ID of the product to be reviewed
+    /// @notice Add a review, only once per product, only verified buyers
+    /// @param productId The product ID to review
     /// @param rating Rating from 1 to 5
-    /// @param reviewText Optional textual review
+    /// @param reviewText Optional text commentary
     function addReview(
         uint256 productId,
         uint8 rating,
@@ -74,17 +72,14 @@ contract ReviewSystem {
     }
 
     /// @notice Get all reviews for a product
-    /// @param productId The product to fetch reviews for
+    /// @param productId Product to fetch reviews
     /// @return reviews Array of Review structs
     function getReviews(uint256 productId) external view returns (Review[] memory reviews) {
         reviews = productReviews[productId];
     }
 
-    /// @dev Internal helper function to check if address is verified buyer of the product
-    /// Calls the external order contract for validation
+    /// @dev Internal helper to check if caller has purchased product via OrderEscrow
     function _isBuyerForProduct(address buyer, uint256 productId) internal view returns (bool) {
-        // The external contract must implement a function:
-        // function hasPurchased(address buyer, uint256 productId) external view returns (bool);
         (bool success, bytes memory data) = orderContract.staticcall(
             abi.encodeWithSignature("hasPurchased(address,uint256)", buyer, productId)
         );
